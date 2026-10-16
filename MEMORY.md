@@ -93,7 +93,7 @@ Sibling checkouts live at ``packages/{meshcore,adafruit-nrf52-bootloader,motatoo
 | **v0.1.0** | **Released** — frozen, do not rebuild or delete | [GitHub Release](https://github.com/MeshEnvy/envyos/releases/tag/v0.1.0) · **`firmware-v0.1.0.zip`** · **`build/motas/v0.1.0/`** |
 | **v0.1.1** | **Released** — frozen, do not rebuild or delete | [GitHub Release](https://github.com/MeshEnvy/envyos/releases/tag/v0.1.1) · **`firmware-v0.1.1.zip`** · **`build/motas/v0.1.1/`** |
 
-**Next distro tag (operator 2026-09-04): `v0.2.0`.** Meshcore pin at publish (EC-001 + CLI `try` on `envyos/main`). Minor bump for **EC-001** MeshCore **companion-v1.17.1**. v1.17 migrates settings to **JSON**; **no safe rollback to 1.16** after upgrade. **`radio.fem.vfem` / FEM rail gating rejected 09-05** — do not implement or port from `feature/t096-power-ev2`. T096 FEM lever is stock `radio.fem.rxgain` (LNA). `radio.rxps` / power-ladder still parked. Ops: `initiatives/envyos-backlog.md` § Next release. Release notes draft: `meshenvy.org/blog/envyos-0-2-0/`.
+**Next distro tag (operator 2026-09-04): `v0.2.0`.** Bench meshcore pin is **1.18.0-ev2** (`repeater-v1.18.0` on `envyos/main`, EC-025). v1.17 migrates settings to **JSON**; **no safe rollback to 1.16** after upgrade. **`radio.fem.vfem` / FEM rail gating rejected 09-05** — do not implement or port from `feature/t096-power-ev2`. T096 FEM lever is stock `radio.fem.rxgain` (LNA). `radio.rxps` / power-ladder still parked. Ops: `initiatives/envyos-backlog.md` § Next release. Release notes draft: `meshenvy.org/blog/envyos-0-2-0/`.
 
 - Listed in **`MANIFEST.json` `releases`** (keyed by fleet tag, each with a `packages` snapshot); released package trees (`.released` markers) are immutable.
 - **`./scripts/publish.sh [version]`** — promote bench → `build/vX.Y.Z/`, lock SHAs, record release snapshot, GitHub Release (`RELEASE.md` asset + description). `--dry-run` writes `build/<slot>/release/RELEASE.md`.
@@ -206,14 +206,14 @@ packages/meshcore/scripts/seeder.sh or motatool serve on bench firmware dir
 
 When merging upstream into `envyos/main`: `Mesh.cpp`, `CommonCLI.*`, `platformio.ini`, OTA test mocks.
 
-## Integrate (`/integrate`, `/freshen`)
+## Integrate (`/envyos-freshen`)
 
-**Policy:** meshcore `companion-v*` merged into `envyos/main` (preserve OTA + overlay). vk496 = OTA upstream PR target only, not integrate remote. Integrate manifest: tracked in meshcore fork workflow (see `envyos-freshen` skill). Skill: `.cursor/skills/envyos-freshen/SKILL.md`. Doc: [`docs/integration-policy.md`](docs/integration-policy.md).
+**Policy:** meshcore `repeater-v*` merged into `envyos/main` (preserve OTA + overlay). `companion-v*` and `room-server-v*` name the same commit. vk496 = OTA upstream PR target only, not integrate remote. Integrate manifest: `packages/meshcore/FRESHEN.lock`. Skill: `.cursor/skills/envyos-freshen/SKILL.md`. Doc: [`docs/integration-policy.md`](docs/integration-policy.md).
 
 | Command | Purpose | EnvyOS version? |
 |---------|---------|-----------------|
-| `/integrate` | Companion bump + overlay | **After** bench + publish |
-| `/freshen dev` | `meshcore/dev` spike | **No** |
+| `/envyos-freshen` | Repeater bump + overlay | **After** bench + publish |
+| `/envyos-freshen dev` | `meshcore/dev` spike | **No** |
 
 ## OTA greenfield
 
@@ -224,7 +224,7 @@ Pre-deployment — **no production fleet, no field migrations**. Breaking `.mota
 | Skill | When to load |
 |-------|----------------|
 | `envyos-package` | Legacy package harness (retired — see `distro-packaging`) |
-| `envyos-freshen` | `/integrate` / `/freshen` — companion merge; `/freshen dev` spike only |
+| `envyos-freshen` | `/envyos-freshen` — repeater-v* merge; `/envyos-freshen dev` spike only |
 | `envyos-meshcore` | Git remotes, feature branches, upstream PRs |
 | `envyos-ota` | OTA protocol, device CLI, codecs, bench roles |
 | `ota-greenfield` | OTA format/protocol/tooling changes — no legacy or migration paths |
@@ -238,7 +238,7 @@ Pre-deployment — **no production fleet, no field migrations**. Breaking `.mota
 - **EndF / MOTA (09-05):** **EC-022 bench-fixed** on `envyos/main`. Zip+nrfutil wrote a valid trailer; `ota self` still empty. Cause: nRF52 `verify_body` used CC310 `CRYS_HASH` on the flash body (SRAM DMA only). Software SHA-256 in `FirmwareInfo.cpp`. One T096: `base_hash=574D111DF1BE764C` `target=F683C465`. Rest of bag/bench still old image.
 - **T096 solar power (09-05):** **`radio.fem.vfem` rejected.** Cold-FEM / rail gating is not a lever. Do not implement, do not suggest, do not port from `feature/t096-power-ev2`. FEM lever is stock `radio.fem.rxgain` (LNA bypass, VFEM stays up). Bag already applied `fem_rxgain: false`. `radio.rxps` / power-ladder still parked.
 - **Signed mota / fleet-key reject (08-30):** `ops/initiatives/signed-mota-deltas.md`; EC-012 P1; publish still unsigned; field seeders must not serve unsigned.
-- **Meshcore backlog split (2026-08-25):** EC-002–EC-009 still on `feature/*`; canonical queue `packages-meta/meshcore/BACKLOG.md`. **EC-001 merged_main (2026-08-29):** `companion-v1.17.1` on `envyos/main` @ `3881ceb1` (integrate `2cf4a528`). Native + slim passed. Not published. Monolith tag `envyos/dev-pre-split`.
+- **Meshcore backlog split (2026-08-25):** EC-002–EC-009 still on `feature/*`; canonical queue `packages-meta/meshcore/BACKLOG.md`. **EC-025 merged_main (2026-10-16):** `repeater-v1.18.0` on `envyos/main` @ `ea5368d6` (integrate `1f6480b3`). Native test_ota + RAK/T096/XIAO slim passed. Not published. Monolith tag `envyos/dev-pre-split`.
 - **P0 (operator, 2026-07-31): advert lockup on `rak4631-repeater-slim`** — admin settings change then advert → freeze; **adverts disabled in field**. Ops: `initiatives/envyos-field-stability.md`.
 - **Watchdog:** port from meshcore [#1417](https://github.com/meshcore-dev/MeshCore/pull/1417), [#2405](https://github.com/meshcore-dev/MeshCore/pull/2405), [#1962](https://github.com/meshcore-dev/MeshCore/pull/1962); note [#2952](https://github.com/meshcore-dev/MeshCore/pull/2952) merged (power-saving feed change).
 - **Hop retry / mcsim:** [#2980](https://github.com/meshcore-dev/MeshCore/pull/2980) — usrflo mcsim ACK regression; keep **hop.retry=0** on fleet. Doc: `ops/docs/2026-07-31-meshcore-pr-2980-mcsim-discussion.md`.

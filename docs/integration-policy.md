@@ -2,13 +2,13 @@
 
 How MeshEnvy keeps pace with [MeshCore](https://github.com/meshcore-dev/MeshCore) releases while preserving EnvyOS customizations (OTA, hop retry, slim roles, bench tooling).
 
-**Canonical skill:** [`.cursor/skills/envyos-freshen/SKILL.md`](../.cursor/skills/envyos-freshen/SKILL.md) (`/freshen`, `/integrate`).
+**Canonical skill:** [`.cursor/skills/envyos-freshen/SKILL.md`](../.cursor/skills/envyos-freshen/SKILL.md) (`/envyos-freshen`).
 
 ## Summary
 
 | Concern | Remote / target | Role |
 |---------|-----------------|------|
-| **Release integration** | `meshcore` companion tags → merge into `envyos/main` | Normal flow |
+| **Release integration** | `meshcore` `repeater-v*` → merge into `envyos/main` | Normal flow |
 | **Mesh / protocol features** | `meshcore-dev/MeshCore` (`dev` base) | Upstream PR target |
 | **OTA patches** (not in meshcore mainline) | `vk496/MeshCore`, `vk496/motatool`, `vk496/Adafruit_nRF52_Bootloader_OTAFIX` | Upstream PR target only |
 | **Fleet ship head** | `MeshEnvy/*/envyos/main` | Bench builds, tags, releases |
@@ -22,14 +22,14 @@ How MeshEnvy keeps pace with [MeshCore](https://github.com/meshcore-dev/MeshCore
 An EnvyOS firmware release is **`envyos/main` at a tested SHA**, not a replay of vk496 history.
 
 ```text
-meshcore companion-vX.Y.Z     ← merge into integration branch
+meshcore repeater-vX.Y.Z      ← merge into integration branch
   + envyos/main overlay         ← OTA, hop retry, slim/superseeder, build glue (already on branch)
   = bench gate → envycore tag v0.1.N → distro bundle
 ```
 
 Day-to-day EnvyOS work does **not** require freshen: merge `feature/*` → `envyos/main` per [`envycore/BACKLOG.md`](../../envycore/BACKLOG.md).
 
-**Companion bump** (e.g. v1.16 → v1.17): periodic `/integrate` — see skill. EC-001 is the first integration under this policy.
+**Repeater bump** (e.g. v1.17 → v1.18): periodic `/envyos-freshen` — see skill. `companion-v*` and `room-server-v*` name that same commit. Do not merge them again. EC-001 is the first integration under this policy.
 
 ## Legacy three-layer freshen (retired 2026-08)
 
@@ -53,7 +53,7 @@ That path is **historical only**. `envycore/scripts/cherry-pick-envyos-overlay.s
 
 While an upstream PR is open, feature-specific commits land on **`envyos/main` and the PR branch** (see `envyos-meshcore` skill). Fleet does not wait on upstream merge.
 
-## Conflict resolution (companion integrate)
+## Conflict resolution (repeater integrate)
 
 | Path / area | Prefer on integrate |
 |-------------|---------------------|
@@ -70,12 +70,12 @@ While an upstream PR is open, feature-specific commits land on **`envyos/main` a
 
 ## Manifest (`envycore/FRESHEN.lock`)
 
-Record each companion integrate:
+Record each repeater integrate:
 
 ```yaml
 policy_version: 2
 mode: integrate          # release | dev (spike only)
-meshcore_tag: companion-v1.17.0
+meshcore_tag: repeater-vX.Y.Z
 meshcore_sha: abc1234
 envyos_main_sha: def5678   # after merge to envyos/main
 last_integrate: YYYY-MM-DD
@@ -86,7 +86,7 @@ Legacy `ota_commits` blocks (policy v1) are archive only.
 
 ## Versioning
 
-- **meshcore** tags (`companion-v1.17.0`): upstream provenance — input to integrate, not fleet semver.
+- **meshcore** tags (`repeater-v1.18.0`): upstream provenance — input to integrate, not fleet semver. `companion-v*` and `room-server-v*` are the same commit.
 - **envycore** tags (`v0.1.x`): firmware release semver — tag `envyos/main` after bench (future: package GH release).
 - **envyos** distro tags (`v0.1.x`): tested package matrix — see [`distro-semver.md`](distro-semver.md).
 

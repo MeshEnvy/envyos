@@ -9,8 +9,8 @@
         },
         "meshcore": {
           "repo": "MeshEnvy/meshcore-firmware",
-          "version": "1.17.1-ev2",
-          "sha": "f7237643e6f088b091e817f4afe697971092ce54"
+          "version": "1.18.0-ev2",
+          "sha": "ea5368d6c46dbe5b551cdd33a9848286fb1dca98"
         },
         "motatool": {
           "repo": "MeshEnvy/motatool",

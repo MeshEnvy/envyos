@@ -13,7 +13,7 @@ This skill is the **meshcore / OTA package workflow** inside EnvyOS. EnvyOS is t
 
 **`envyos/main` is the integration head on every MeshEnvy fork** in the current OTA stack — meshcore firmware, motatool, and otafix.
 
-**Integration policy:** [`docs/integration-policy.md`](../../docs/integration-policy.md). MeshCore companion tags merge into `envyos/main`; **vk496 is OTA upstream PR target only**, not a freshen/integrate remote.
+**Integration policy:** [`docs/integration-policy.md`](../../docs/integration-policy.md). MeshCore `repeater-v*` tags merge into `envyos/main`; **vk496 is OTA upstream PR target only**, not a freshen/integrate remote.
 
 Firmware in `packages/meshcore`; Adafruit nRF52 bootloader in `packages/adafruit-nrf52-bootloader` (gitignored under envyos). **motatool** is a separate repo ([MeshEnvy/motatool](https://github.com/MeshEnvy/motatool)) — pinned in `MANIFEST.json`, fetched for bench builds. EnvyOS versioning is **independent** of upstream MeshCore release tags (see `MANIFEST.json` at ota repo root).
 
@@ -21,7 +21,7 @@ Firmware in `packages/meshcore`; Adafruit nRF52 bootloader in `packages/adafruit
 
 | Package | MeshEnvy fork (`origin`) | Upstream integrate | OTA PR base (vk496) |
 |-----------|--------------------------|--------------------|---------------------|
-| `packages/meshcore/` | `MeshEnvy/meshcore-firmware` | `meshcore` `companion-v*` | `feature/ota-lora` |
+| `packages/meshcore/` | `MeshEnvy/meshcore-firmware` | `meshcore` `repeater-v*` | `feature/ota-lora` |
 | motatool (external) | `MeshEnvy/motatool` | n/a | `main` |
 | `packages/adafruit-nrf52-bootloader` | `MeshEnvy/Adafruit_nRF52_Bootloader_OTAFIX` | `oltaco` `0.9.2-OTAFIX*` | `feature/ota-delta-apply` |
 
