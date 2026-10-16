@@ -74,7 +74,7 @@ Updates nearby (3 src) — `ota get <#>` to download:
 - List only what **can install**:
   - **full** whose `hw_id` and `target_id` both match this device
   - **delta** whose `base_hash` matches running `EndF.body_hash`
-- Line content aligns with envyos / `motatool name` apply-identity tokens (same fields as the `.mota` basename). Host names are `fw-<slug>-<ver>-full-hwid.<hw>-to.<body16>-mid.<mid8>.mota` and `…-delta-hwid.<hw>-from.<old>-to.<new>-mid.<mid8>.mota`. On-device, drop `fw-<slug>-` (EC-020: no env table). Keep `ver`, `full|delta`, `hwid`, `from`/`to`, `mid`.
+- Line content aligns with envyos / `motatool name` apply-identity tokens (same fields as the `.mota` basename). Host names are `meshcore-<slug>-<ver>-full-hwid.<hw>-to.<body16>-mid.<mid8>.mota` and `…-delta-hwid.<hw>-from.<old>-to.<new>-mid.<mid8>.mota`. On-device, drop `meshcore-<slug>-` (EC-020: no env table). Keep `ver`, `full|delta`, `hwid`, `from`/`to`, `mid`.
 - Drop `n_seeders` and age from the line.
 - First page may keep a one-line header. `ota ls N` (N>1) is content only: no “Updates nearby…”, no repeated `+N more`.
 

@@ -7,8 +7,8 @@
 #   ./scripts/restore-bootloader.sh --force v0.1.2
 #
 # Legacy zip (v0.1.0, v0.1.1): bootloader-vX.Y.Z.zip
-# Transitional flat (v0.1.2–v0.1.3): bl-<board>-<ver>.uf2 + recovery zip
-# Going forward: adafruit-nrf52-bootloader-<board>-<ver>.uf2 + recovery zip
+# Transitional flat (v0.1.2–v0.1.3): bl-<board>-<ver>.uf2 + recovery zip (legacy GitHub names)
+# Current: adafruit-nrf52-bootloader-<board>-<ver>.uf2.gz + recovery zip
 #   Asset filenames use the pinned bootloader version, not the distro tag.
 
 set -euo pipefail
@@ -111,10 +111,23 @@ infer_bootloader_version_from_release_assets() {
         normalize_version "v$ver_no_v"
         return 0
         ;;
+      adafruit-nrf52-bootloader-*-recovery-[0-9]*.[0-9]*.[0-9]*.zip | bl-*-recovery-[0-9]*.[0-9]*.[0-9]*.zip)
+        ver_no_v="${asset##*-recovery-}"
+        ver_no_v="${ver_no_v%.zip}"
+        normalize_version "v$ver_no_v"
+        return 0
+        ;;
       adafruit-nrf52-bootloader-*-v*.uf2 | adafruit-nrf52-bootloader-*-v*.uf2.gz | bl-*-v*.uf2 | bl-*-v*.uf2.gz)
         ver_no_v="${asset##*-v}"
         ver_no_v="${ver_no_v%.uf2.gz}"
         ver_no_v="${ver_no_v%.uf2}"
+        normalize_version "v$ver_no_v"
+        return 0
+        ;;
+      adafruit-nrf52-bootloader-*-[0-9]*.[0-9]*.[0-9]*.uf2 | adafruit-nrf52-bootloader-*-[0-9]*.[0-9]*.[0-9]*.uf2.gz | bl-*-[0-9]*.[0-9]*.[0-9]*.uf2 | bl-*-[0-9]*.[0-9]*.[0-9]*.uf2.gz)
+        ver_no_v="${asset%.uf2.gz}"
+        ver_no_v="${ver_no_v%.uf2}"
+        ver_no_v="${ver_no_v##*-}"
         normalize_version "v$ver_no_v"
         return 0
         ;;

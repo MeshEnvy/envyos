@@ -245,11 +245,8 @@ resolve_target_fw() {
   for hist in \
     "$BUILD_ROOT"/main/bench/meshcore-"${vlabel}"/"${slug}" \
     "$BUILD_ROOT"/v"${vlabel}"/bench/meshcore-"${vlabel}"/"${slug}" \
-    "$BUILD_ROOT"/v"${vlabel}"/bench/meshcore-v"${vlabel}"/"${slug}" \
-    "$BUILD_ROOT"/v"${vlabel}"/bench/firmware-v"${vlabel}"/"${slug}" \
     "$BUILD_ROOT"/"${vlabel}"/bench/meshcore-"${vlabel}"/"${slug}" \
     "$BUILD_ROOT"/*/bench/meshcore-"${vlabel}"/"${slug}" \
-    "$BUILD_ROOT"/*/bench/meshcore-v"${vlabel}"/"${slug}" \
     "$BUILD_ROOT"/v"${vlabel}"/release/"${slug}"; do
     if cand="$(look_fw_in_dir "$hist" "$slug" "$ver")"; then
       shopt -u nullglob

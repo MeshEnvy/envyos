@@ -35,9 +35,9 @@ motatool verify ./build/motas/**/*.mota
 motatool verify signed.mota --pub signer.key.pub
 
 # Inspect / name
-motatool inspect ./build/motas/**/fw-*-full-*.mota
-motatool name update.mota --name-stem fw-rak4631-repeater-slim-0.1.3
-motatool name delta.mota --fw new.hex --name-stem fw-rak4631-repeater-slim-0.1.3
+motatool inspect ./build/motas/**/meshcore-*-full-*.mota
+motatool name update.mota --name-stem meshcore-rak4631-repeater-slim-0.1.3
+motatool name delta.mota --fw new.hex --name-stem meshcore-rak4631-repeater-slim-0.1.3
 
 # Ed25519 keypair
 motatool keygen --out signer.key

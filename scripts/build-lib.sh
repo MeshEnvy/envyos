@@ -331,13 +331,6 @@ list_known_mota_versions() {
     done < <(manifest_py releases list 2>/dev/null || true)
   fi
   if [[ -d "$BUILD_ROOT" ]]; then
-    for d in "$BUILD_ROOT"/v[0-9]*.[0-9]*.[0-9]*/bench/meshcore-v*; do
-      [[ -d "$d" ]] || continue
-      ver="$(basename "$d")"
-      ver="${ver#meshcore-}"
-      ver="$(normalize_version "$ver" 2>/dev/null)" || continue
-      tmp+=("$ver")
-    done
     for d in "$BUILD_ROOT"/*/bench/meshcore-*; do
       [[ -d "$d" ]] || continue
       ver="$(basename "$d")"
@@ -386,7 +379,7 @@ firmware_artifact_name() {
 mota_name_stem() {
   local slug=$1 ver=$2
   ver="$(firmware_artifact_ver_label "$ver")"
-  printf 'fw-%s-%s' "$slug" "$ver"
+  printf 'meshcore-%s-%s' "$slug" "$ver"
 }
 
 github_full_mota_name() {
@@ -507,9 +500,9 @@ resolve_firmware_image_in_dir() {
     return 0
   fi
   for mota in \
-    "$dir"/fw-"${slug}"-*-full-*.mota \
     "$dir"/meshcore-"${slug}"-*-full-*.mota \
-    "$dir"/meshcore-"${slug}"-full-*.mota; do
+    "$dir"/meshcore-"${slug}"-full-*.mota \
+    "$dir"/fw-"${slug}"-*-full-*.mota; do
     [[ -f "$mota" ]] || continue
     extract_full_mota_payload "$mota" "$bin"
     printf '%s' "$bin"
@@ -520,19 +513,28 @@ resolve_firmware_image_in_dir() {
 
 _resolve_base_image_in_dir() {
   local dir=$1 slug=$2 base_ver=$3
-  local p mota
+  local p mota vlabel
+  vlabel="$(firmware_artifact_ver_label "$base_ver")"
   for p in \
     "$(firmware_artifact_name "$slug" "$base_ver" hex)" \
-    "$(firmware_artifact_name "$slug" "$base_ver" bin)"; do
+    "$(firmware_artifact_name "$slug" "$base_ver" bin)" \
+    "fw-${slug}-${vlabel}.hex" \
+    "fw-${slug}-${vlabel}.bin" \
+    "fw-${slug}-v${vlabel}.hex" \
+    "fw-${slug}-v${vlabel}.bin" \
+    "meshcore-${slug}-v${vlabel}.hex" \
+    "meshcore-${slug}-v${vlabel}.bin" \
+    "firmware.hex" \
+    "firmware.bin"; do
     if [[ -f "$dir/$p" ]]; then
       printf '%s' "$dir/$p"
       return 0
     fi
   done
   for mota in \
-    "$dir"/fw-"${slug}"-*-full-*.mota \
     "$dir"/meshcore-"${slug}"-*-full-*.mota \
-    "$dir"/meshcore-"${slug}"-full-*.mota; do
+    "$dir"/meshcore-"${slug}"-full-*.mota \
+    "$dir"/fw-"${slug}"-*-full-*.mota; do
     [[ -f "$mota" ]] || continue
     extract_full_mota_payload "$mota" "$dir/$(firmware_artifact_name "$slug" "$base_ver" bin)"
     printf '%s' "$dir/$(firmware_artifact_name "$slug" "$base_ver" bin)"
@@ -1051,10 +1053,12 @@ find_firmware_delta_motas() {
   local f
   shopt -s nullglob
   for f in \
-    "$dir"/fw-"${slug}"-"${ver}"-delta-*.mota \
-    "$dir"/fw-"${slug}"-*-delta-*.mota \
+    "$dir"/meshcore-"${slug}"-"${ver}"-delta-*.mota \
+    "$dir"/meshcore-"${slug}"-*-delta-*.mota \
     "$dir"/meshcore-"${slug}"-"${ver}"-delta-from-*.mota \
-    "$dir"/meshcore-"${slug}"-delta-from-*.mota; do
+    "$dir"/meshcore-"${slug}"-delta-from-*.mota \
+    "$dir"/fw-"${slug}"-"${ver}"-delta-*.mota \
+    "$dir"/fw-"${slug}"-*-delta-*.mota; do
     [[ -f "$f" ]] && printf '%s\n' "$(basename "$f")"
   done
   shopt -u nullglob

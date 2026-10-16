@@ -257,12 +257,14 @@ delta_mota_present() {
   base_label="${base_ver#v}"
   shopt -s nullglob
   for f in \
-    "$dir"/fw-"${slug}"-"${ver}"-delta-*.mota \
-    "$dir"/fw-"${slug}"-*-delta-*.mota \
+    "$dir"/meshcore-"${slug}"-"${ver}"-delta-*.mota \
+    "$dir"/meshcore-"${slug}"-*-delta-*.mota \
     "$dir"/meshcore-"${slug}"-"${ver}"-delta-from-"${base_ver}"-*.mota \
     "$dir"/meshcore-"${slug}"-"${ver}"-delta-from-"${base_label}"-*.mota \
     "$dir"/meshcore-"${slug}"-delta-from-"${base_ver}"-*.mota \
-    "$dir"/meshcore-"${slug}"-delta-from-"${base_label}"-*.mota; do
+    "$dir"/meshcore-"${slug}"-delta-from-"${base_label}"-*.mota \
+    "$dir"/fw-"${slug}"-"${ver}"-delta-*.mota \
+    "$dir"/fw-"${slug}"-*-delta-*.mota; do
     [[ -f "$f" ]] && { shopt -u nullglob; return 0; }
   done
   shopt -u nullglob
