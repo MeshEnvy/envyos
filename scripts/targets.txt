@@ -7,10 +7,9 @@
 # Add a line here to ship a new board/role; rebuild motatool targets if the env set changes.
 # otafix BOARD= is inferred from platformio_env by scripts/targets-lib.sh (for the bootloader recipe).
 
-wismesh-tag-repeater   RAK_WisMesh_Tag_repeater              WisMesh Tag repeater (OTA bench seeder/DUT)
 rak4631-repeater-slim   RAK_4631_repeater_slim                RAK4631 slim repeater (no OLED/sensors/BLE)
 heltec-t096-repeater-slim Heltec_t096_repeater_slim           Heltec T096 slim repeater (no TFT/GPS/sensors/BLE)
-heltec-t096-seeder      Heltec_t096_seeder                    Heltec T096 USB OTA seeder (slim + folder relay)
 xiao-nrf52-repeater-slim Xiao_nrf52_repeater_slim             Seeed XIAO nRF52840 + Wio-SX1262 slim repeater (S140 v7)
-rak4631-superseeder     RAK_4631_superseeder                  RAK4631 slim + SD superseeder (field cache)
-wismesh-tag-client-ble  RAK_WisMesh_Tag_companion_radio_ble   WisMesh Tag companion (BLE)
+sensecap-p1pro-repeater-slim SenseCap_Solar_repeater_slim     SenseCAP Solar Node P1-Pro slim repeater (S140 v7)
+rak4631-bot-usb           RAK_4631_bot_usb                     RAK4631 Core EnvyBot desk (USB companion + mota seeder; no BLE)
+wismesh-tag-bot-usb       RAK_WisMesh_Tag_bot_usb              WisMesh Tag EnvyBot desk (USB companion + mota seeder; no BLE)

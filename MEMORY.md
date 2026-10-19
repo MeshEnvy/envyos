@@ -113,18 +113,18 @@ Sibling checkouts live at ``packages/{meshcore,adafruit-nrf52-bootloader,motatoo
 
 | Slug | PlatformIO env | Role |
 |------|----------------|------|
-| `wismesh-tag-repeater` | `RAK_WisMesh_Tag_repeater` | WisMesh Tag repeater (bench DUT) |
-| `rak4631-repeater` | `RAK_4631_repeater` | RAK4631 repeater |
 | `rak4631-repeater-slim` | `RAK_4631_repeater_slim` | RAK4631 slim repeater — no OLED/sensors/BLE (`BLE_DFU_DISABLED`; MCU temp only). **Own full `.mota` fits** in `[0x26000, 0xED000)`. Measured: v0.1.3 slack ~24 KB; 1.17.1-ev1 slack ~90 KB (max mota **454656** B). WisMesh Tag / companion still do not. Apply still rejects `CODEC_FULL`. |
 | `heltec-t096-repeater-slim` | `Heltec_t096_repeater_slim` | Heltec T096 slim repeater — no TFT/GPS/sensors/BLE (`BLE_DFU_DISABLED`; MCU temp only). Corridor bag on stock MeshCore prefs + book LNA off (09-05). **On main:** GPS/TFT hold. **Rejected 09-05:** `radio.fem.vfem` / rail gating (do not revive). **Parked `feature/t096-power-ev2`:** `radio.rxps`, power-ladder bench envs. Same S140 v6 / `rak4631_hw` OTA as RAK4631. OTAFIX `heltec_t096`. |
 | `xiao-nrf52-repeater-slim` | `Xiao_nrf52_repeater_slim` | Seeed XIAO nRF52840 + Wio-SX1262 kit. Slim repeater, no sensors/BLE. S140 v7 app @ `0x27000` (not RAK `0x26000`). OTAFIX `xiao_nrf52840_ble`. |
-| `rak4631-superseeder` | `RAK_4631_superseeder` | RAK4631 slim + RAK15002 SD — field superseeder (`OTA_SD_SEEDER`; promiscuous capture to `/motas/` on SD, serve all; flash staging reserved for self-update) |
-| `rak4631-client-ble` | `RAK_4631_companion_radio_ble` | RAK4631 companion (BLE) |
-| `wismesh-tag-client-ble` | `RAK_WisMesh_Tag_companion_radio_ble` | WisMesh Tag companion (BLE) |
+| `sensecap-p1pro-repeater-slim` | `SenseCap_Solar_repeater_slim` | SenseCAP Solar Node P1-Pro slim repeater. S140 v7 app @ `0x27000`. OTAFIX `sensecap_solar_p1`. EnvyBot USB flash slug matches bench folder name. |
+| `rak4631-bot-usb` | `RAK_4631_bot_usb` | RAK4631 Core **EnvyBot desk**: extends `RAK_4631_companion_radio_usb` (**USB only**, no BLE). Companion mesh + `OTA_FOLDER_SERIAL` on one cable; distinct `target_id`. |
+| `wismesh-tag-bot-usb` | `RAK_WisMesh_Tag_bot_usb` | WisMesh Tag **EnvyBot desk**: extends `RAK_WisMesh_Tag_companion_radio_usb` (USB only). **`RAK_WisMesh_Tag_companion_radio_ble`** (client-ble) unchanged. |
 
 Add a line to `targets.txt` to ship another board/role.
 
-**Parked (not in `targets.txt`):** SenseCAP P1-Pro — PIO `SenseCap_Solar_repeater_slim` / `SenseCap_Solar_superseeder` exist; OTAFIX `sensecap_solar_p1` (S140 v7, app @ `0x27000`). EnvyBoot **0.9.2-ev2** on shipped OTAFIX boards in `targets.txt` (blank-app USB default). SenseCAP slim still deferred until NOR/mota layout (EC-016).
+**Dropped from ship set (PIO envs remain in meshcore):** `wismesh-tag-repeater` (not slim — `RAK_WisMesh_Tag_repeater` pulls sensors + buzzer; no `RAK_WisMesh_Tag_repeater_slim` yet); `wismesh-tag-client-ble` slug / `RAK_WisMesh_Tag_companion_radio_ble` (field BLE companion — not the USB **bot**); `rak4631-superseeder` (SD field cache — not fleet-shipped); `heltec-t096-seeder` (USB folder seeder — not needed yet). Bench may still flash those envs locally.
+
+**Parked (not in `targets.txt`):** `SenseCap_Solar_superseeder` (NOR/mota layout — EC-016). Slim repeater ships as `sensecap-p1pro-repeater-slim`.
 
 ## nRF52 OTA flash layout (RAK4631)
 
@@ -163,10 +163,12 @@ Typical 3-hop direct path: **C→A→B→E→D**. USB `tio` tails on repeaters i
 
 ## OTA bench (WisMesh Tag)
 
+Not in `targets.txt` until a slim Tag repeater env exists. Local PIO: `RAK_WisMesh_Tag_repeater` (full, not slim).
+
 | Tag | Role | Bootloader |
 |-----|------|------------|
-| A (seeder) | `wismesh-tag-repeater` — OTA-capable + `OTA_FOLDER_SERIAL`; USB to laptop | stock OK |
-| B (DUT) | `wismesh-tag-repeater` — device under test | **`bootloader/` OTAFIX required** (WisMesh Tag BL beeps 3× on DFU entry) |
+| A (seeder) | `RAK_WisMesh_Tag_repeater` — OTA-capable + `OTA_FOLDER_SERIAL`; USB to laptop | stock OK |
+| B (DUT) | `RAK_WisMesh_Tag_repeater` — device under test | **`bootloader/` OTAFIX required** (WisMesh Tag BL beeps 3× on DFU entry) |
 | C (companion) | `wismesh-tag-client-ble` — remote `ota` CLI over mesh | stock OK |
 | D (companion) | `wismesh-tag-client-ble` — second companion on deck | stock OK |
 
