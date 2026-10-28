@@ -523,7 +523,7 @@ package_in_distro_bundle() {
 
 ensure_motatool_release_cache() {
   local ver=$1
-  ver="$(normalize_version "$ver")"
+  ver="$(normalize_package_version "$ver")"
   local dir distro
   distro="$(read_bench_tree_key 2>/dev/null || printf '%s' "$ver")"
   dir="$(motatool_bench_root "$distro" "$ver")"
@@ -568,7 +568,7 @@ ensure_motatool_release_cache() {
 download_motatool_release_assets() {
   local ver=$1 missing_only=${2:-0}
   local dir tag tgz base triple platform tmp out distro
-  ver="$(normalize_version "$ver")"
+  ver="$(normalize_package_version "$ver")"
   distro="$(read_bench_tree_key 2>/dev/null || printf '%s' "$ver")"
   dir="$(motatool_bench_root "$distro" "$ver")"
   mkdir -p "$dir"
