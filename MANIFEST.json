@@ -9,23 +9,23 @@
         },
         "meshcore": {
           "repo": "MeshEnvy/meshcore-firmware",
-          "version": "1.18.0-ev2",
-          "sha": "ea5368d6c46dbe5b551cdd33a9848286fb1dca98"
+          "version": "1.18.0-ev3",
+          "sha": "0a304a69af90718af0bc41b26bbd4dce4a79d4a5"
         },
         "motatool": {
           "repo": "MeshEnvy/motatool",
           "version": "0.1.1-ev1",
-          "sha": "65a1162951f3f0eeb39a5bd30d674daf28d5f4a7"
+          "sha": "d4a18795f966c52419f4f69e8c98a011c8799134"
         },
         "envybot": {
           "repo": "MeshEnvy/envybot",
           "version": "0.1.0",
-          "sha": "09535512b2a9047306de802bef0c5787a06aa5ac"
+          "sha": "e2b22484479b33b191c65858a171c5ca56ffd293"
         },
         "mcmt-gateway": {
           "repo": "Imperator4422/mcmt-gateway",
           "version": "0.1.0",
-          "sha": "312c3f374c28a9bfd6db41b1e169f99a564aef89"
+          "sha": "44c1c529631cfc306fcbe65e5f6226dd792466d8"
         },
         "peaky": {
           "repo": "MeshEnvy/peaky-finders",

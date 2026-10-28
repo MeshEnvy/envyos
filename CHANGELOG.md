@@ -4,9 +4,16 @@ EnvyOS distro release notes. Versions match git tags (`v0.1.x`).
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-10-28
+
+Fleet bundle cut from `build/main` (18 Oct 2026 bench). MeshCore leaves the distro-coupled `v0.1.x` stamp.
+
 ### Added
 
-- **envybot:** Native host package pinned at 0.1.0 (unpublished). `./envyos build envybot` stages `envybot-<ver>-py3-none-any.whl`. Book stays private.
+- **MeshCore 1.18.0-ev3** (`repeater-v1.18.0`). v1.17 stores settings as JSON. There is no safe rollback to v1.16 after upgrade. RAK4631 slim includes OTA deltas from v0.1.0 through v0.1.3.
+- **Shipped targets:** RAK4631 slim, Heltec T096 slim, Seeed XIAO nRF52 slim, SenseCAP P1-Pro slim, RAK4631 USB bot, WisMesh Tag USB bot.
+- **Adafruit nRF52 bootloader 0.9.2-ev2.** Blank app stays on USB CDC/UF2.
+- **envybot:** Native host package pinned at 0.1.0. `./envyos build envybot` stages `envybot-<ver>-py3-none-any.whl`. Book stays private.
 - **mcmt-gateway:** Native host package pinned at 0.1.0 (`Imperator4422/mcmt-gateway`, GPL-3.0). `./envyos build mcmt-gateway` stages `mcmt_gateway-<ver>-py3-none-any.whl` via `uv build`.
 - **peaky:** Native host package pinned at 0.5.0. `./envyos build peaky` stages `peaky-<ver>-<target>.tar.gz` from the GitHub Release cache (`MeshEnvy/peaky-finders`).
 
