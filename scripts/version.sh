@@ -764,8 +764,18 @@ ensure_mcmt_gateway_wheel() {
 
 write_released_marker() {
   local ver="$1"
-  local dir
+  local dir distro
   dir="$(firmware_bench_root "$ver" "$ver")"
+  if [[ ! -d "$dir" ]]; then
+    # Overlay pins (1.18.0-ev3) live under build/vX.Y.Z/, not build/<pin>/.
+    distro="$(latest_released_distro_version 2>/dev/null || true)"
+    if [[ -n "$distro" ]]; then
+      dir="$(firmware_bench_root "$distro" "$ver")"
+    fi
+  fi
+  if [[ ! -d "$dir" ]]; then
+    return 0
+  fi
   local today
   today="$(date '+%Y-%m-%d')"
   cat >"$dir/.released" <<EOF

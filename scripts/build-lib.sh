@@ -1068,12 +1068,23 @@ verify_release_delta_matrix() {
   local ver=$1
   local targets_file=$2
   local line slug base_ver base_image missing=0 delta_name
+  local tree_key fw_ver slug_dir pinned=""
   local -a matrix_slugs=()
 
   [[ -f "$targets_file" ]] || {
     echo "error: targets file not found: $targets_file" >&2
     return 1
   }
+
+  # Distro tag (v0.2.0) and firmware pin (1.18.0-ev3) diverge after the
+  # upstream-evN split. Deltas live next to the pin, under the distro tree.
+  tree_key="$(normalize_tree_key "$ver")"
+  fw_ver="$(read_firmware_version 2>/dev/null || true)"
+  if is_released_version "$ver" 2>/dev/null; then
+    pinned="$(read_release_manifest_key "$ver" meshcore 2>/dev/null || true)"
+    [[ -n "$pinned" ]] && fw_ver="$pinned"
+  fi
+  [[ -n "$fw_ver" ]] || fw_ver="$ver"
 
   while IFS= read -r line || [[ -n "$line" ]]; do
     line="${line%%#*}"
@@ -1085,7 +1096,7 @@ verify_release_delta_matrix() {
     matrix_slugs+=("$slug")
   done <"$targets_file"
 
-  ensure_firmware_bases_for_build "$ver" "${matrix_slugs[@]}"
+  ensure_firmware_bases_for_build "$fw_ver" "${matrix_slugs[@]}"
 
   while IFS= read -r line || [[ -n "$line" ]]; do
     line="${line%%#*}"
@@ -1098,21 +1109,23 @@ verify_release_delta_matrix() {
     while IFS= read -r base_ver || [[ -n "$base_ver" ]]; do
       [[ -n "$base_ver" ]] || continue
       if ! resolve_base_image "$slug" "$base_ver" >/dev/null; then
-        if is_released_firmware_version "$base_ver"; then
+        # New boards (XIAO, SenseCAP, USB bots) have no v0.1.x image.
+        if is_released_firmware_version "$base_ver" && slug_in_any_released_firmware_tree "$slug"; then
           echo "error: missing base image for $slug $base_ver (restore failed — cannot verify delta matrix)" >&2
           missing=1
         fi
         continue
       fi
+      slug_dir="$(firmware_slug_dir "$tree_key" "$fw_ver" "$slug")"
       delta_name=""
       while IFS= read -r delta_name || [[ -n "$delta_name" ]]; do
         [[ -n "$delta_name" ]] && break
-      done < <(find_firmware_delta_motas "$(firmware_slug_dir "$ver" "$ver" "$slug")" "$slug" "$ver")
+      done < <(find_firmware_delta_motas "$slug_dir" "$slug" "$fw_ver")
       if [[ -z "$delta_name" ]]; then
-        echo "error: missing delta for $slug $base_ver → $ver (base image exists)" >&2
+        echo "error: missing delta for $slug $base_ver → $fw_ver (base image exists at $slug_dir)" >&2
         missing=1
       fi
-    done < <(list_delta_base_versions "$ver")
+    done < <(list_delta_base_versions "$fw_ver")
   done <"$targets_file"
 
   [[ "$missing" -eq 0 ]]
