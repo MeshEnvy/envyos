@@ -37,7 +37,7 @@ Materialize forks: `./envyos fetch meshcore bootloader motatool mcmt-gateway` (`
 
 ## Versioning
 
-Package pins live in **`MANIFEST.json` `releases.next`** (mirrors `packages-meta/<pkg>/VERSION`). **Bench output** uses `build/<git-branch>/bench/` (see `docs/distro-semver.md`). **Published** trees live at `build/vX.Y.Z/`.
+Package pins live in **`MANIFEST.json` `releases.next`** (mirrors `packages-meta/<pkg>/VERSION`). **Bench output** uses `build/<git-branch>/bench/` (see `docs/distro-semver.md`). **Published** trees live at `releases/vX.Y.Z/`.
 
 | Key | Role |
 |-----|------|
@@ -54,7 +54,7 @@ Helpers: **`scripts/version.sh`** — `read_build_slot`, `read_bench_tree_key`, 
 **Publish** — `./envyos publish [vX.Y.Z]` (run **`./envyos build`** first). `./envyos publish --dry-run` prints the plan and `releases.next` pins, and writes `build/<slot>/release/RELEASE.md`. Publish uploads that file and uses it as the GitHub Release description.
 
 1. Suggest tag: `./envyos semver suggest` (CHANGELOG + bundle policy)
-2. Promote `build/<branch>/bench/` → `build/<ver>/`
+2. Promote `build/<branch>/bench/` → `releases/<ver>/`
 3. Verify delta matrix, lock `releases.next` SHAs, snapshot to `releases[vX.Y.Z]`, zip, GitHub Release (+ `envyos-<ver>-full.tgz`)
 4. Git tag `v<ver>`; records release in `MANIFEST.json` `releases`
 

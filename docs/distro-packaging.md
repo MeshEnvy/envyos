@@ -45,7 +45,7 @@ Single registry for the current integration head and shipped fleet tags:
 
 CLI verbs `get`, `list`, `set-version`, `lock` operate on **`releases.next.packages`**. Shipped tags (`v0.1.0`, …) never include `next` in `releases list` / `releases latest`.
 
-`packages-meta/<pkg>/VERSION` (structured `upstream` + `ev`) feeds `-evN` bumps; `./envyos bump-ev` syncs version into `releases.next`. A copy of `MANIFEST.json` lands at `build/vX.Y.Z/MANIFEST.json`; `RELEASE_MANIFEST` remains a human-readable key=value snapshot in the build tree.
+`packages-meta/<pkg>/VERSION` (structured `upstream` + `ev`) feeds `-evN` bumps; `./envyos bump-ev` syncs version into `releases.next`. A copy of `MANIFEST.json` lands at `releases/vX.Y.Z/MANIFEST.json`; `RELEASE_MANIFEST` remains a human-readable key=value snapshot in that tree.
 
 Package semver history for delta bases: **`packages-meta/*/RELEASES`**.
 

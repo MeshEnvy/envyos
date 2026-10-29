@@ -5,7 +5,7 @@
 #   ./scripts/repair-release-deltas.sh v0.1.3 [--base v0.1.2] [--no-upload]
 #
 # Restores released firmware trees from GitHub when needed, rebuilds missing deltas,
-# refreshes build/<ver>/release/, verifies the matrix, and re-uploads (--release-only).
+# refreshes releases/<ver>/release/, verifies the matrix, and re-uploads (--release-only).
 
 set -euo pipefail
 

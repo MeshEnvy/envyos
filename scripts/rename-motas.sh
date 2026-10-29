@@ -2,7 +2,7 @@
 # Rename historical .mota files to apply-identity names.
 # Bytes unchanged. Default is dry-run.
 #
-#   ./scripts/rename-motas.sh              # dry-run local build/
+#   ./scripts/rename-motas.sh              # dry-run local build/ and releases/
 #   ./scripts/rename-motas.sh --apply
 #   ./scripts/rename-motas.sh --apply --github
 #
@@ -17,7 +17,8 @@ source "$ROOT/scripts/version.sh"
 
 APPLY=0
 GITHUB=0
-SCAN_ROOT="$ROOT/build"
+SCAN_EXPLICIT=0
+SCAN_ROOTS=()
 
 usage() {
   cat >&2 <<EOF
@@ -25,7 +26,7 @@ usage: $0 [--apply] [--github] [--dir DIR]
 
   --apply    Rename (default is dry-run)
   --github   Rewrite *.mota / *.mota.gz on published GitHub releases
-  --dir DIR  Local tree to walk (default: $SCAN_ROOT)
+  --dir DIR  Local tree to walk (default: build/ and releases/)
 EOF
   exit 2
 }
@@ -36,7 +37,8 @@ while (($#)); do
     --github) GITHUB=1 ;;
     --dir)
       [[ -n "${2:-}" ]] || usage
-      SCAN_ROOT="$2"
+      SCAN_EXPLICIT=1
+      SCAN_ROOTS=("$2")
       shift
       ;;
     -h | --help) usage ;;
@@ -244,10 +246,11 @@ resolve_target_fw() {
   shopt -s nullglob
   for hist in \
     "$BUILD_ROOT"/main/bench/meshcore-"${vlabel}"/"${slug}" \
-    "$BUILD_ROOT"/v"${vlabel}"/bench/meshcore-"${vlabel}"/"${slug}" \
-    "$BUILD_ROOT"/"${vlabel}"/bench/meshcore-"${vlabel}"/"${slug}" \
     "$BUILD_ROOT"/*/bench/meshcore-"${vlabel}"/"${slug}" \
-    "$BUILD_ROOT"/v"${vlabel}"/release/"${slug}"; do
+    "$RELEASES_ROOT"/v"${vlabel}"/bench/meshcore-"${vlabel}"/"${slug}" \
+    "$RELEASES_ROOT"/"${vlabel}"/bench/meshcore-"${vlabel}"/"${slug}" \
+    "$RELEASES_ROOT"/*/bench/meshcore-"${vlabel}"/"${slug}" \
+    "$RELEASES_ROOT"/v"${vlabel}"/release/"${slug}"; do
     if cand="$(look_fw_in_dir "$hist" "$slug" "$ver")"; then
       shopt -u nullglob
       printf '%s' "$cand"
@@ -396,7 +399,8 @@ github_rewrite() {
 github_retar_tgz() {
   local tag="$1"
   local tgz="envyos-${tag#v}-full.tgz"
-  local local_tgz="$BUILD_ROOT/${tag}/release/${tgz}"
+  local local_tgz
+  local_tgz="$(distro_release_root "$tag")/${tgz}"
   local names
   names="$(gh release view "$tag" --repo MeshEnvy/envyos --json assets -q '.assets[].name' || true)"
   if ! grep -qx "$tgz" <<<"$names"; then
@@ -453,7 +457,11 @@ retar_local_tgz() {
 }
 
 failed=0
-if [[ -d "$SCAN_ROOT" ]]; then
+if ((SCAN_EXPLICIT == 0)); then
+  SCAN_ROOTS=("$ROOT/build" "$ROOT/releases")
+fi
+for SCAN_ROOT in "${SCAN_ROOTS[@]}"; do
+  [[ -d "$SCAN_ROOT" ]] || continue
   echo "==> local $SCAN_ROOT"
   while IFS= read -r -d '' f; do
     if ! rename_one_mota "$MT" "$f"; then
@@ -465,7 +473,7 @@ if [[ -d "$SCAN_ROOT" ]]; then
       failed=1
     fi
   done < <(find "$SCAN_ROOT" -name 'envyos-*-full.tgz' -type f -print0 | sort -z)
-fi
+done
 
 if ((GITHUB)); then
   github_rewrite "$MT" || failed=1

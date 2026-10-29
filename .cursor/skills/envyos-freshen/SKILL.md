@@ -170,7 +170,7 @@ cd packages/meshcore && pio test -e native -f test_ota && pio run -e RAK_WisMesh
 - Skip merging OTA fixes to `envyos/main` while waiting on vk496 PR merge
 - Send **OTA** patches only to meshcore-dev (not in mainline yet — use vk496)
 - Deploy `/envyos-freshen dev` or `meshcore/dev` output to fleet
-- Rebuild or delete released `build/motas/v0.1.0/` trees (immutable — `MANIFEST.json releases`)
+- Rebuild or delete released `releases/vX.Y.Z/` trees (immutable — `MANIFEST.json releases`)
 - Commit integrate WIP without tests passing
 
 ## Legacy bootstrap (reference only)

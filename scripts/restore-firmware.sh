@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Restore released MeshCore trees under build/<ver>/bench/meshcore-<ver>/ from GitHub Releases.
+# Restore released MeshCore trees under releases/<ver>/bench/meshcore-<ver>/ from GitHub Releases.
 #
 # Usage:
 #   ./scripts/restore-firmware.sh                  # all meshcore RELEASES versions
@@ -27,7 +27,7 @@ usage: $0 [--force] [vX.Y.Z]…
 
   (default)     Restore every version listed in packages-meta/meshcore/RELEASES
   vX.Y.Z        Restore one or more explicit firmware versions
-  --force       Re-download and replace (same as deleting build/<ver>/bench/meshcore-<ver>/)
+  --force       Re-download and replace (same as deleting releases/<ver>/bench/meshcore-<ver>/)
 
 Requires: gh (GitHub CLI), unzip, python3
 EOF
@@ -327,7 +327,7 @@ done < <(list_restore_versions)
   exit 1
 }
 
-echo "restore firmware → build/*/bench/firmware"
+echo "restore firmware → releases/<ver>/bench/meshcore-<ver>"
 for ver in "${vers[@]}"; do
   restore_firmware_version "$ver"
 done

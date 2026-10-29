@@ -23,7 +23,7 @@ User-visible **distro** changes go under **`## [Unreleased]`** in `envyos/CHANGE
 
 ## Distro coupling
 
-[MeshEnvy/envyos](https://github.com/MeshEnvy/envyos) owns the **tested version matrix** (`MANIFEST.json`) and **one-stop release assets**. Dev builds use **`build/<branch>/bench/`**; publish promotes to **`build/vX.Y.Z/`**. See [`distro-semver.md`](distro-semver.md).
+[MeshEnvy/envyos](https://github.com/MeshEnvy/envyos) owns the **tested version matrix** (`MANIFEST.json`) and **one-stop release assets**. Dev builds use **`build/<branch>/bench/`**; publish promotes to **`releases/vX.Y.Z/`**. See [`distro-semver.md`](distro-semver.md).
 
 After cutting a package release, bump `MANIFEST.json` in envyos when that version ships in a bundle.
 

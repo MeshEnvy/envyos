@@ -18,6 +18,8 @@ PEAKY_ROOT="${PEAKY_ROOT:-$MESHENVY_ROOT/peaky_finders}"
 ENVYBOT_ROOT="${ENVYBOT_ROOT:-$MESHENVY_ROOT/envybot}"
 
 BUILD_ROOT="$OTA_ROOT/build"
+RELEASES_ROOT="$OTA_ROOT/releases"
+export BUILD_ROOT RELEASES_ROOT
 PEAKY_GITHUB_REPO="${PEAKY_GITHUB_REPO:-MeshEnvy/peaky-finders}"
 export ENVYOS_ROOT="$OTA_ROOT"
 export MANIFEST_JSON MANIFEST_PY
@@ -357,14 +359,13 @@ version_lt() {
 
 list_local_meshcore_pins() {
   local d ver
-  [[ -d "$BUILD_ROOT" ]] || return 0
-  for d in "$BUILD_ROOT"/*/bench/meshcore-*; do
-    [[ -d "$d" ]] || continue
+  while IFS= read -r d || [[ -n "$d" ]]; do
+    [[ -n "$d" ]] || continue
     ver="$(basename "$d")"
     ver="${ver#meshcore-}"
     ver="$(normalize_package_version "$ver" 2>/dev/null)" || continue
     printf '%s\n' "$ver"
-  done
+  done < <(each_meshcore_bench_dir)
 }
 
 list_delta_base_versions() {
@@ -767,7 +768,7 @@ write_released_marker() {
   local dir distro
   dir="$(firmware_bench_root "$ver" "$ver")"
   if [[ ! -d "$dir" ]]; then
-    # Overlay pins (1.18.0-ev3) live under build/vX.Y.Z/, not build/<pin>/.
+    # Overlay pins (1.18.0-ev3) live under releases/vX.Y.Z/, not releases/<pin>/.
     distro="$(latest_released_distro_version 2>/dev/null || true)"
     if [[ -n "$distro" ]]; then
       dir="$(firmware_bench_root "$distro" "$ver")"

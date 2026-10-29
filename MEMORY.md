@@ -9,7 +9,8 @@ MeshEnvy's **mesh operating system distro** (Linux-shaped): a growing set of app
 | `packages/` | Gitignored workbenches — `meshcore`, `adafruit-nrf52-bootloader`, `motatool`, `mcmt-gateway`, `meshcore-open` |
 | `packages-meta/<pkg>/` | Tracked recipe — `PACKAGE`, **`build.sh`**, `VERSION` (`upstream` + `ev`), `CHANGELOG.md` (pointer/fallback), `RELEASES`, `BACKLOG.md` (meshcore) |
 | `scripts/` | Shared distro machinery — `envyos` CLI, `version.sh`, `build-lib.sh`, `build-all.sh`, `publish.sh`, `targets.txt` (recipes live in `packages-meta/<pkg>/build.sh`) |
-| `build/` | Bench (`build/<branch>/bench/…`) and immutable `build/vX.Y.Z/` after publish |
+| `build/` | Bench (`build/<branch>/bench/…`) and dev preview `build/<branch>/release/` |
+| `releases/` | Immutable `releases/vX.Y.Z/` after publish (local; gitignored) |
 | `MANIFEST.json` | `releases.next` (bench head) + `releases[vX.Y.Z]` (immutable publish snapshots) |
 | `peaky_finders/` | Workspace sibling — GitHub Release binaries when `peaky=` pinned (`0.5.0`) |
 | `../envybot/` | Workspace sibling — wheel when `envybot=` pinned |
@@ -92,16 +93,16 @@ Sibling checkouts live at ``packages/{meshcore,adafruit-nrf52-bootloader,motatoo
 |---------|--------|---------------------|
 | **v0.1.0** | **Released** — frozen, do not rebuild or delete | [GitHub Release](https://github.com/MeshEnvy/envyos/releases/tag/v0.1.0) · **`firmware-v0.1.0.zip`** · **`build/motas/v0.1.0/`** |
 | **v0.1.1** | **Released** — frozen, do not rebuild or delete | [GitHub Release](https://github.com/MeshEnvy/envyos/releases/tag/v0.1.1) · **`firmware-v0.1.1.zip`** · **`build/motas/v0.1.1/`** |
-| **v0.2.0** | **Released** — frozen, do not rebuild or delete | [GitHub Release](https://github.com/MeshEnvy/envyos/releases/tag/v0.2.0) · **`build/v0.2.0/`** · MeshCore **1.18.0-ev3** |
+| **v0.2.0** | **Released** — frozen, do not rebuild or delete | [GitHub Release](https://github.com/MeshEnvy/envyos/releases/tag/v0.2.0) · **`releases/v0.2.0/`** · MeshCore **1.18.0-ev3** |
 
 **`v0.2.0` published 2026-10-28** from `build/main` (bench 18 Oct). MeshCore pin **1.18.0-ev3** (`0a304a69`, `repeater-v1.18.0` plus USB bots). v1.17 migrates settings to **JSON**; **no safe rollback to 1.16** after upgrade. **`radio.fem.vfem` / FEM rail gating rejected 09-05** — do not implement or port from `feature/t096-power-ev2`. T096 FEM lever is stock `radio.fem.rxgain` (LNA). `radio.rxps` / power-ladder still parked. Ops: `initiatives/envyos-backlog.md` § Next release. Release notes draft: `meshenvy.org/blog/envyos-0-2-0/`.
 
 - Listed in **`MANIFEST.json` `releases`** (keyed by fleet tag, each with a `packages` snapshot); released package trees (`.released` markers) are immutable.
-- **`./scripts/publish.sh [version]`** — promote bench → `build/vX.Y.Z/`, lock SHAs, record release snapshot, GitHub Release (`RELEASE.md` asset + description). `--dry-run` writes `build/<slot>/release/RELEASE.md`.
+- **`./scripts/publish.sh [version]`** — promote bench → `releases/vX.Y.Z/`, lock SHAs, record release snapshot, GitHub Release (`RELEASE.md` asset + description). `--dry-run` writes `build/<slot>/release/RELEASE.md`.
 - **`MANIFEST.json`** — `releases.next` (WIP bench pins) + shipped `releases[vX.Y.Z]`. `packages-meta/*/RELEASES` holds package semver history for deltas.
 - **Dev bench path:** `build/<git-branch>/bench/{meshcore,adafruit-nrf52-bootloader,motatool}-<ver>/` (not `build/<distro>/`).
 - **Dev release preview:** `build/<git-branch>/release/` (gzipped GitHub-shaped set). Full `./envyos build` always stages this after bench packages; a later package failure does not skip it. Refresh: `./envyos build --release-only`.
-- **Published path:** `build/vX.Y.Z/` (immutable after lock — no rebuild/delete). **Rename-only** apply-identity mota names (`scripts/rename-motas.sh`) are allowed; bytes stay the same.
+- **Published path:** `releases/vX.Y.Z/` (immutable after lock — no rebuild/delete). **Rename-only** apply-identity mota names (`scripts/rename-motas.sh`) are allowed; bytes stay the same.
 - `meshcore` in `MANIFEST.json` → `packages-meta/meshcore/VERSION`; built by **`packages-meta/meshcore/build.sh`** → **`build/<branch>/bench/meshcore-<ver>/`**. GitHub hex/uf2 `meshcore-<slug>-<ver>.*`. Motas `meshcore-<slug>-<ver>-full|delta-hwid.<hw>-[from.<old>-]to.<body>-mid.<mid>.mota`. CLI aliases `firmware`, `fw`. **Remake wipes slug `*.mota` before repack** (one full + fresh deltas; hex/uf2 stay for incremental skip). **`./envyos build --clean`** wipes `build/<slot>/bench/` + `release/` for the branch slot, then rebuilds every package from scratch (scoped `--*-only` builds use per-package `--clean` only).
 - `adafruit-nrf52-bootloader` (CLI aliases `bootloader`, `bl`) → **`build/<branch>/bench/adafruit-nrf52-bootloader-<ver>/`**. GitHub assets `adafruit-nrf52-bootloader-<board>-<ver>.uf2`. On-device `get bootloader.ver` / `EnvyBoot` UF2 stamp is packages-meta `0.9.2-evN` (`ENVYBOOT_VERSION`), not `git describe` or OTAFIX-BP tags. Shipped `releases[v0.1.x]` keep the `bootloader` key. **Bench head `0.9.2-ev2`:** blank app stays on USB CDC/UF2. `0xA8` is not used as the no-app reset (that magic is BLE DFU). `bootloader_dfu_start` clears `BOOTLOADER_COMPLETE` left by SoftDevice finalize, otherwise the DFU wait returns immediately and the chip resets into BLE before USB enumerates. Xiao's only LED is red at ~3 Hz for both USB-unmounted and BLE, so those states look the same.
 - `motatool` → **`build/<branch>/bench/motatool-<ver>/`** (artifact); working copy under bench motatool tree

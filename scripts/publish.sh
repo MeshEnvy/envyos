@@ -6,7 +6,7 @@
 #   --dry-run writes build/<slot>/release/RELEASE.md (GitHub notes + upload asset).
 #   ./scripts/publish.sh --release-only [version]
 #
-# Dev builds live under build/<branch>/bench/. Publish copies to build/<vX.Y.Z>/, locks, and uploads.
+# Dev builds live under build/<branch>/bench/. Publish copies to releases/<vX.Y.Z>/, locks, and uploads.
 # Without [version], suggests the next tag from CHANGELOG + bundle policy (see docs/distro-semver.md).
 
 set -euo pipefail

@@ -42,7 +42,7 @@ Optional: `.github/workflows/ci.yml` for tests. **No release CI** — local prep
 
 **`bump` is the only `./envyos` command that mutates the version file** (package defines how: semver, `-rcN`, etc.).
 
-**`publish`** reads the version from the version file (optional CLI arg must match). It uploads from `dist/<branch-slot>/`, locks `MANIFEST.json releases`, copies to immutable `build/…/vX.Y.Z/` where needed (envycore motas), and tags.
+**`publish`** reads the version from the version file (optional CLI arg must match). It uploads from `dist/<branch-slot>/`, locks `MANIFEST.json releases`, copies the distro tree to immutable `releases/vX.Y.Z/`, and tags.
 
 ### Command split (required)
 
@@ -130,7 +130,7 @@ Implement `release_*_path()` helpers in `scripts/version.sh` so `build`, `prepar
 |-------|------|
 | Dev / prepare build | `build/<branch-slot>/…` |
 | Prepare dist | `dist/<branch-slot>/…` (filenames include version from version file) |
-| After publish lock | `build/…/vX.Y.Z/` immutable copy (envycore motas; optional elsewhere) |
+| After publish lock | `releases/vX.Y.Z/` immutable distro tree |
 
 | Package | Working tree (unpacked) | Dist artifact |
 |---------|-------------------------|---------------|

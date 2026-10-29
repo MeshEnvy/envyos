@@ -2,14 +2,15 @@
 # Shared build/publish helpers for envyos (sourced by version.sh).
 set -euo pipefail
 
-# --- paths: build/<branch-slot>/bench during dev; build/<vX.Y.Z>/ at publish ---
+# --- paths: build/<branch-slot>/ during dev; releases/<vX.Y.Z>/ after publish ---
 
 init_build_paths() {
   BUILD_ROOT="${BUILD_ROOT:-$OTA_ROOT/build}"
+  RELEASES_ROOT="${RELEASES_ROOT:-$OTA_ROOT/releases}"
   RELEASED_FIRMWARE_FILE="${RELEASED_FIRMWARE_FILE:-$OTA_ROOT/RELEASED_FIRMWARE}"
   RELEASED_BOOTLOADER_FILE="${RELEASED_BOOTLOADER_FILE:-$OTA_ROOT/RELEASED_BOOTLOADER}"
   TARGETS_FILE="${TARGETS_FILE:-$OTA_ROOT/scripts/targets.txt}"
-  export BUILD_ROOT
+  export BUILD_ROOT RELEASES_ROOT
 }
 
 init_build_paths
@@ -62,7 +63,25 @@ read_bench_tree_key() {
 }
 
 distro_tree_root() {
-  printf '%s/%s' "$BUILD_ROOT" "$(normalize_tree_key "$1")"
+  local key
+  key="$(normalize_tree_key "$1")"
+  if is_version_tree_key "$key"; then
+    printf '%s/%s' "$RELEASES_ROOT" "$key"
+  else
+    printf '%s/%s' "$BUILD_ROOT" "$key"
+  fi
+}
+
+# Bench package dirs under build/<slot>/ and releases/<vX.Y.Z>/.
+each_meshcore_bench_dir() {
+  local root d
+  for root in "$BUILD_ROOT" "$RELEASES_ROOT"; do
+    [[ -d "$root" ]] || continue
+    for d in "$root"/*/bench/meshcore-*; do
+      [[ -d "$d" ]] || continue
+      printf '%s\n' "$d"
+    done
+  done
 }
 
 distro_bench_root() {
@@ -218,7 +237,7 @@ maybe_populate_distro_release() {
 }
 
 # Full ./envyos build --clean: empty the working slot (bench + release + manifest).
-# Does not touch other slots (e.g. build/v0.1.x/) or published build/vX.Y.Z/ trees.
+# Does not touch other branch slots or published releases/vX.Y.Z/ trees.
 clean_distro_working_slot() {
   local tree_key=$1
   local bench release manifest
@@ -330,15 +349,13 @@ list_known_mota_versions() {
       tmp+=("$ver")
     done < <(manifest_py releases list 2>/dev/null || true)
   fi
-  if [[ -d "$BUILD_ROOT" ]]; then
-    for d in "$BUILD_ROOT"/*/bench/meshcore-*; do
-      [[ -d "$d" ]] || continue
-      ver="$(basename "$d")"
-      ver="${ver#meshcore-}"
-      ver="$(normalize_package_version "$ver" 2>/dev/null)" || continue
-      tmp+=("$ver")
-    done
-  fi
+  while IFS= read -r d || [[ -n "$d" ]]; do
+    [[ -n "$d" ]] || continue
+    ver="$(basename "$d")"
+    ver="${ver#meshcore-}"
+    ver="$(normalize_package_version "$ver" 2>/dev/null)" || continue
+    tmp+=("$ver")
+  done < <(each_meshcore_bench_dir)
   ((${#tmp[@]} == 0)) && return 0
   sort_versions "${tmp[@]}"
 }
@@ -545,7 +562,7 @@ _resolve_base_image_in_dir() {
 
 resolve_base_image() {
   local slug=$1 base_ver=$2
-  local dir slot label
+  local dir slot label root
   base_ver="$(normalize_package_version "$base_ver")"
   label="$(package_bench_version_label "$base_ver")"
 
@@ -558,9 +575,12 @@ resolve_base_image() {
     _resolve_base_image_in_dir "$dir" "$slug" "$base_ver" && return 0
   fi
 
-  for dir in "$BUILD_ROOT"/*/bench/meshcore-"$label"/"$slug"; do
-    [[ -d "$dir" ]] || continue
-    _resolve_base_image_in_dir "$dir" "$slug" "$base_ver" && return 0
+  for root in "$BUILD_ROOT" "$RELEASES_ROOT"; do
+    [[ -d "$root" ]] || continue
+    for dir in "$root"/*/bench/meshcore-"$label"/"$slug"; do
+      [[ -d "$dir" ]] || continue
+      _resolve_base_image_in_dir "$dir" "$slug" "$base_ver" && return 0
+    done
   done
   return 1
 }

@@ -121,7 +121,7 @@ Implement `release_*_path()` helpers in `scripts/version.sh`. Do not hard-code a
 ```
 build/<branch-slot>/     ← intermediates + unpacked mirrors (<artifact-stem>/)
 dist/<branch-slot>/      ← shippable zips/tarballs (version in filename; build + prepare)
-build/…/vX.Y.Z/          ← optional immutable copy at publish lock (envycore motas)
+releases/vX.Y.Z/         ← immutable distro tree at publish lock
 ```
 
 **Prepared marker:** `dist/<branch-slot>/.prepared` must record at least `version=` and match the version file when you run `publish`.

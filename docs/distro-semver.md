@@ -6,11 +6,11 @@
 |-------|------|-----|
 | Dev / bench | `build/<branch-slot>/bench/` | Git branch (`dev`, `main`, `feature-foo`) |
 | Dev release preview | `build/<branch-slot>/release/` | Same slot |
-| Published release | `build/vX.Y.Z/` | Git tag `vX.Y.Z` |
+| Published release | `releases/vX.Y.Z/` | Git tag `vX.Y.Z` |
 
 Override slot: `ENVYOS_BUILD_SLOT=my-slot ./envyos build`
 
-**Publish** promotes `build/<branch>/bench/` → `build/vX.Y.Z/bench/`, refreshes `release/`, locks artifacts, tags, and uploads. Version tag is chosen at publish time (not inferred from the build path).
+**Publish** promotes `build/<branch>/bench/` → `releases/vX.Y.Z/bench/`, refreshes `release/`, locks artifacts, tags, and uploads. Version tag is chosen at publish time (not inferred from the build path).
 
 ## Distro tag policy
 
@@ -34,7 +34,7 @@ Pre-1.0 (`0.y.z`): policy still applies for operator clarity; `1.0.0` can mark a
 ./envyos publish --dry-run        # plan + pins; writes RELEASE.md (no promote/upload)
 ```
 
-At publish, `./envyos` locks SHAs on `releases.next`, records `releases[vX.Y.Z]` from that snapshot, and writes `build/vX.Y.Z/RELEASE_MANIFEST`. Notes land in `release/RELEASE.md` (dry-run writes the slot preview; publish stages the version tree). That file is a GitHub Release **asset** and the **description** (`gh --notes-file`). Body: package matrix, distro `CHANGELOG.md` **`## [Unreleased]`** (until promoted), each package pin section (fork overlay or sibling `CHANGELOG.md` for peaky/envybot), and the asset manifest. `./envyos changelog check` fails if a bundled package with Keep a Changelog headings is missing its pin section.
+At publish, `./envyos` locks SHAs on `releases.next`, records `releases[vX.Y.Z]` from that snapshot, and writes `releases/vX.Y.Z/RELEASE_MANIFEST`. Notes land in `release/RELEASE.md` (dry-run writes the slot preview; publish stages the version tree). That file is a GitHub Release **asset** and the **description** (`gh --notes-file`). Body: package matrix, distro `CHANGELOG.md` **`## [Unreleased]`** (until promoted), each package pin section (fork overlay or sibling `CHANGELOG.md` for peaky/envybot), and the asset manifest. `./envyos changelog check` fails if a bundled package with Keep a Changelog headings is missing its pin section.
 
 ## CHANGELOG
 

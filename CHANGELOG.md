@@ -4,6 +4,10 @@ EnvyOS distro release notes. Versions match git tags (`v0.1.x`).
 
 ## [Unreleased]
 
+### Changed
+
+- **tooling:** Published distro trees live at `releases/vX.Y.Z/` (gitignored). Bench and the dev release preview stay under `build/<branch>/`. `./envyos publish` promotes into `releases/`.
+
 ## [v0.2.0] - 2026-10-28
 
 Fleet bundle cut from `build/main` (18 Oct 2026 bench). MeshCore leaves the distro-coupled `v0.1.x` stamp.
