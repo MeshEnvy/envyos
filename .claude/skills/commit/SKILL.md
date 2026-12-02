@@ -17,7 +17,7 @@ Parse `/commit` or a plain **commit** request the same way.
 - **Only commit changes from the current conversation** — leave unrelated WIP unstaged.
 - Stage paths explicitly (`git add <path>…`); never `git add .` or `git add -A` unless the user asks to commit everything.
 - Make **as many logical commits as reasonable** (separate by type, scope, or unrelated work).
-- Never commit `output/` meshes, build artifacts, or other generated files unless explicitly part of the task.
+- Never commit `build/`, `releases/`, `packages/` checkouts, release zips/tarballs, or other generated files unless explicitly part of the task.
 - If a changed file is ambiguous (possible work from another session), **ask** before staging.
 
 ## Git safety
@@ -47,16 +47,16 @@ Parse `/commit` or a plain **commit** request the same way.
 ```
 
 - **type** (required): `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`
-- **scope** (optional): short area — e.g. `preset`, `cli`, `viewshed`, `serve`
+- **scope** (optional): short area — e.g. `build`, `publish`, `manifest`, `meshcore`
 - **description**: imperative mood, lowercase, no trailing period
 
 Examples:
 
 ```text
-feat(preset): add bundle exclude layers
-fix(viewshed): handle empty DEM tiles
-refactor(cli): split render from simulate
-chore: bump poetry lockfile
+feat(build): add --release-only refresh
+fix(publish): verify delta matrix before tag
+refactor(manifest): split pin helpers
+chore: bump meshcore pin
 ```
 
 **Don't:** subject ≥ 50 characters; vague subjects (`update stuff`, `wip`); sentences or past tense (`Fixed the cache.`); non-conventional prefixes.

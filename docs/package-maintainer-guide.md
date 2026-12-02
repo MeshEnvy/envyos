@@ -6,7 +6,7 @@
 
 Guide for **package repo maintainers**: implement the EnvyOS package harness in your repo, then wire it into the **distro** ([MeshEnvy/envyos](https://github.com/MeshEnvy/envyos)) when the fleet should ship your release.
 
-Normative contract: [`.cursor/skills/envyos-package/SKILL.md`](.cursor/skills/envyos-package/SKILL.md) (agent skill). Human-oriented summary below.
+Normative contract: [`.claude/skills/envyos-package/SKILL.md`](../.claude/skills/envyos-package/SKILL.md) (agent skill). Human-oriented summary below.
 
 Related: [`docs/package-release-policy.md`](package-release-policy.md), [`docs/integration-policy.md`](integration-policy.md), [`docs/distro-semver.md`](distro-semver.md).
 
@@ -92,7 +92,7 @@ git push origin vX.Y.Z
 | 10 | **`CHANGELOG.md`** | Keep a Changelog; `## [Unreleased]` day-to-day |
 | 11 | **`docs/change-management.md`** | Commit vs changelog rules |
 | 12 | **`RELEASED_VERSIONS`** | One line per shipped `vX.Y.Z` (immutable after publish) |
-| 13 | **`.cursor/skills/<pkg>-release/SKILL.md`** | Agent/workflow doc for your repo |
+| 13 | **`.claude/skills/<pkg>-release/SKILL.md`** | Agent/workflow doc for your repo |
 | 14 | **`.github/workflows/ci.yml`** | Tests only (optional) |
 
 **Reference implementations**
@@ -186,7 +186,7 @@ Do this when the fleet should **ship and pin** your package in a distro release.
 | **`scripts/version.sh`** | `read_<pkg>_version`, `list_release_package_ids`, `package_build_dir`, … |
 | **`scripts/build-lib.sh`** | Stage/download release assets into bench tree (if not already generic) |
 | **`CHANGELOG.md`** (distro) | User-facing note when adding or bumping a bundled package |
-| **`.cursor/skills/envyos-package/SKILL.md`** | Registered asset names table |
+| **`.claude/skills/envyos-package/SKILL.md`** | Registered asset names table |
 
 ### Step-by-step (distro maintainer)
 
@@ -255,4 +255,4 @@ Optional tools can ship releases from their own repos without being in every Env
 | **Package** | `Cargo.toml` / `VERSION` / … | `build/<branch-slot>/`, `dist/<branch-slot>/` | `./envyos publish` |
 | **Distro** | `MANIFEST` | `build/<branch-slot>/bench/…` | `./envyos publish` (fleet tag) |
 
-Questions or new package types: extend [`envyos-package` SKILL](.cursor/skills/envyos-package/SKILL.md) and this doc in the same PR.
+Questions or new package types: extend [`envyos-package` SKILL](../.claude/skills/envyos-package/SKILL.md) and this doc in the same PR.

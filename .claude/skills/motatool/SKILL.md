@@ -12,7 +12,7 @@ Rust CLI — [MeshEnvy/motatool](https://github.com/MeshEnvy/motatool) (`envyos/
 
 **Bench:** build sibling motatool for current branch: ``./envyos build motatool`` → `dist/<branch-slot>/motatool-<ver>-<host>.tar.gz` (same name as prepare). Override with **`MOTATOOL=/path/to/motatool`**.
 
-**Releases:** distro `./envyos publish` only (per-repo motatool publish retired) (`.cursor/skills/motatool-release/SKILL.md` there). CI runs tests only.
+**Releases:** distro `./envyos publish` only (per-repo motatool publish retired) (the `motatool-release` skill there). CI runs tests only.
 
 **Runtime:** pure Rust — no Python/detools needed for `build`, `verify`, `inspect`, `serve`.  
 detools is **test-oracle only** in the motatool repo (`make dev-setup` for delta unit tests).

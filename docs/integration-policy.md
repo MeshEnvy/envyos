@@ -2,7 +2,7 @@
 
 How MeshEnvy keeps pace with [MeshCore](https://github.com/meshcore-dev/MeshCore) releases while preserving EnvyOS customizations (OTA, hop retry, slim roles, bench tooling).
 
-**Canonical skill:** [`.cursor/skills/envyos-freshen/SKILL.md`](../.cursor/skills/envyos-freshen/SKILL.md) (`/envyos-freshen`).
+**Canonical skill:** [`.claude/skills/envyos-freshen/SKILL.md`](../.claude/skills/envyos-freshen/SKILL.md) (`/envyos-freshen`).
 
 ## Summary
 
@@ -92,7 +92,7 @@ Legacy `ota_commits` blocks (policy v1) are archive only.
 
 ## Related docs
 
-- Package CLI contract: [`.cursor/skills/envyos-package/SKILL.md`](../.cursor/skills/envyos-package/SKILL.md)
-- Git workflow: [`.cursor/skills/envyos-meshcore/SKILL.md`](../.cursor/skills/envyos-meshcore/SKILL.md)
+- Package CLI contract: [`.claude/skills/envyos-package/SKILL.md`](../.claude/skills/envyos-package/SKILL.md)
+- Git workflow: [`.claude/skills/envyos-meshcore/SKILL.md`](../.claude/skills/envyos-meshcore/SKILL.md)
 - Package releases: [`package-release-policy.md`](package-release-policy.md)
 - Backlog: [`envycore/BACKLOG.md`](../../envycore/BACKLOG.md)

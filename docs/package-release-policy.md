@@ -37,11 +37,11 @@ New package? Start with [`docs/package-maintainer-guide.md`](package-maintainer-
 
 | Repo | Policy doc | Release skill |
 |------|------------|---------------|
-| motatool | [motatool/docs/change-management.md](https://github.com/MeshEnvy/motatool/blob/envyos/main/docs/change-management.md) | `.cursor/skills/motatool-release/` |
-| envycore | `docs/change-management.md` | `.cursor/skills/envycore-release/` · `./envyos` |
-| bootloader | `docs/change-management.md` | `.cursor/skills/bootloader-release/` |
+| motatool | [motatool/docs/change-management.md](https://github.com/MeshEnvy/motatool/blob/envyos/main/docs/change-management.md) | `motatool-release` skill (motatool repo) |
+| envycore | `docs/change-management.md` | `envycore-release` skill · `./envyos` |
+| bootloader | `docs/change-management.md` | `bootloader-release` skill |
 | mcmt-gateway | checkout `CHANGELOG.md` | (wheel via `packages-meta/mcmt-gateway/build.sh`) |
-| peaky-finders | [peaky_finders/docs/change-management.md](https://github.com/MeshEnvy/peaky-finders/blob/main/docs/change-management.md) | `peaky_finders/.cursor/skills/peaky-release/` |
+| peaky-finders | [peaky_finders/docs/change-management.md](https://github.com/MeshEnvy/peaky-finders/blob/main/docs/change-management.md) | `peaky-release` skill (peaky_finders repo) |
 | envybot | sibling `CHANGELOG.md` | (wheel via `packages-meta/envybot/build.sh`) |
 
 Branch model on forks: **`envyos/main`** = release line, **`envyos/dev`** = integration (envyos uses **`main`** / **`dev`**).

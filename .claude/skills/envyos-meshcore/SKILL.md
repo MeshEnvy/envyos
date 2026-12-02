@@ -9,7 +9,7 @@ description: >-
 
 # EnvyOS meshcore package (git / OTA)
 
-This skill is the **meshcore / OTA package workflow** inside EnvyOS. EnvyOS is the mesh OS distro (packages, pins, releases), not “the MeshCore distro.” Product definition: [`.cursor/skills/envyos/SKILL.md`](../envyos/SKILL.md).
+This skill is the **meshcore / OTA package workflow** inside EnvyOS. EnvyOS is the mesh OS distro (packages, pins, releases), not “the MeshCore distro.” Product definition: [`.claude/skills/envyos/SKILL.md`](../envyos/SKILL.md).
 
 **`envyos/main` is the integration head on every MeshEnvy fork** in the current OTA stack — meshcore firmware, motatool, and otafix.
 

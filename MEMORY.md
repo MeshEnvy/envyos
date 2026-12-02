@@ -45,7 +45,7 @@ Policy: [`docs/package-release-policy.md`](docs/package-release-policy.md). Pack
 | `vk496` | `vk496/Adafruit_nRF52_Bootloader_OTAFIX` | OTA delta apply — **`feature/ota-delta-apply`** |
 | `oltaco` | `oltaco/Adafruit_nRF52_Bootloader_OTAFIX` | Official OTAFIX releases (`0.9.2-OTAFIX*` tags) |
 
-**`envyos/main`** on each fork = **release line**. **`envyos/dev`** = integration WIP. Feature branches merge into **`envyos/dev`**; publish cherry-picks to **`envyos/main`**. See `.cursor/skills/envyos-meshcore/SKILL.md`.
+**`envyos/main`** on each fork = **release line**. **`envyos/dev`** = integration WIP. Feature branches merge into **`envyos/dev`**; publish cherry-picks to **`envyos/main`**. See `.claude/skills/envyos-meshcore/SKILL.md`.
 
 ## Distro git (`main` / `dev` + upstream PR branches)
 
@@ -67,7 +67,7 @@ Each OTA-stack repo has **two branch roles**:
 
 Workflow: branch `feature/<name>` from PR base → implement → open cross-fork PR → merge into **`envyos/dev`**. Lock SHAs in `MANIFEST.json` at distro publish.
 
-Skill: `.cursor/skills/envyos-meshcore/SKILL.md`.
+Skill: `.claude/skills/envyos-meshcore/SKILL.md`.
 
 ## Open upstream PRs (`packages/meshcore`)
 
@@ -212,7 +212,7 @@ When merging upstream into `envyos/main`: `Mesh.cpp`, `CommonCLI.*`, `platformio
 
 ## Integrate (`/envyos-freshen`)
 
-**Policy:** meshcore `repeater-v*` merged into `envyos/main` (preserve OTA + overlay). `companion-v*` and `room-server-v*` name the same commit. vk496 = OTA upstream PR target only, not integrate remote. Integrate manifest: `packages/meshcore/FRESHEN.lock`. Skill: `.cursor/skills/envyos-freshen/SKILL.md`. Doc: [`docs/integration-policy.md`](docs/integration-policy.md).
+**Policy:** meshcore `repeater-v*` merged into `envyos/main` (preserve OTA + overlay). `companion-v*` and `room-server-v*` name the same commit. vk496 = OTA upstream PR target only, not integrate remote. Integrate manifest: `packages/meshcore/FRESHEN.lock`. Skill: `.claude/skills/envyos-freshen/SKILL.md`. Doc: [`docs/integration-policy.md`](docs/integration-policy.md).
 
 | Command | Purpose | EnvyOS version? |
 |---------|---------|-----------------|
@@ -221,7 +221,7 @@ When merging upstream into `envyos/main`: `Mesh.cpp`, `CommonCLI.*`, `platformio
 
 ## OTA greenfield
 
-Pre-deployment — **no production fleet, no field migrations**. Breaking `.mota`/protocol/EndF changes are OK; rebuild artifacts and update docs instead of compat shims. Skill: `.cursor/skills/ota-greenfield/SKILL.md`.
+Pre-deployment — **no production fleet, no field migrations**. Breaking `.mota`/protocol/EndF changes are OK; rebuild artifacts and update docs instead of compat shims. Skill: `.claude/skills/ota-greenfield/SKILL.md`.
 
 ## Agent skills
 
